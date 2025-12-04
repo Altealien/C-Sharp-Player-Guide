@@ -47,6 +47,7 @@
             "open" when currentState == ChestState.Closed => ChestState.Open,
             "close" when currentState == ChestState.Open => ChestState.Closed,
             "lock" when currentState == ChestState.Closed => ChestState.Locked,
+            "lock" when currentState == ChestState.Unlocked => ChestState.Locked,
             _ => throw new ArgumentException("Invalid command")
         };
     }
